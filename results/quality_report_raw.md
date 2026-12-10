@@ -10,7 +10,7 @@ gdp: completeness
 
 gdp: timeliness
 
-- Release date: nan
+- Release date: 2026-10-08
 - First / Last year data shown: 1960 / 2025
 - Records w data in past 3 yrs: {'2023': 252, '2024': 248, '2025': 234}
 
@@ -36,7 +36,7 @@ life_exp: completeness
 
 life_exp: timeliness
 
-- Release date: nan
+- Release date: 2026-10-08
 - First / Last year data shown: 1960 / 2024
 - Records w data in past 3 yrs: {'2023': 265, '2024': 265, '2025': 0}
 
@@ -62,7 +62,7 @@ elec: completeness
 
 elec: timeliness
 
-- Release date: nan
+- Release date: 2026-10-08
 - First / Last year data shown: 1990 / 2024
 - Records w data in past 3 yrs: {'2023': 263, '2024': 263, '2025': 0}
 
