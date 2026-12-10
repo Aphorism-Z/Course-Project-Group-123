@@ -28,3 +28,6 @@ We chose 2024 because it was the most recent year with data for all three indica
 All three relationships were positive. Electricity access and life expectancy had the strongest association. The scatter plot shows that economies with higher total GDP tended to have longer life expectancy, with substantial variation among economies with similar GDP.
 
 ![Scatter plot of total GDP and life expectancy across 199 economies in 2024](results/gdp_vs_life_expectancy.png)
+![Total GDP and electricity access in 2024](results/gdp_vs_electricity_access.png)
+
+![Electricity access and life expectancy in 2024](results/electricity_access_vs_life_expectancy.png)
