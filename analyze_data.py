@@ -59,3 +59,30 @@ ax.set_title("GDP and Life Expectancy in 2024")
 fig.tight_layout()
 fig.savefig("results/gdp_vs_life_expectancy.png", dpi=150)
 plt.close(fig)
+
+# Plot 2: GDP vs. electricity access
+fig, ax = plt.subplots()
+ax.scatter(sample_2024["GDP"], sample_2024["ElectricityAccess"], alpha=0.6)
+ax.set_xscale("log")
+ax.set_xlabel("Total GDP (current US$, log scale)")
+ax.set_ylabel("Access to electricity (% of population)")
+ax.set_title("GDP and Electricity Access in 2024")
+
+fig.tight_layout()
+fig.savefig("results/gdp_vs_electricity_access.png", dpi=150)
+plt.close(fig)
+
+# Plot 3: Electricity access vs. life expectancy
+fig, ax = plt.subplots()
+ax.scatter(
+    sample_2024["ElectricityAccess"],
+    sample_2024["LifeExpectancy"],
+    alpha=0.6,
+)
+ax.set_xlabel("Access to electricity (% of population)")
+ax.set_ylabel("Life expectancy at birth (years)")
+ax.set_title("Electricity Access and Life Expectancy in 2024")
+
+fig.tight_layout()
+fig.savefig("results/electricity_access_vs_life_expectancy.png", dpi=150)
+plt.close(fig)
