@@ -50,7 +50,7 @@ def assess_timeliness(name,df):
     years = year_columns(df)
     hasdata = df[years].notna()
     populated = [int(y) for y in years if hasdata[y].any()]
-    release = pd.read_excel(raw / files[name]).iloc[2,1]
+    release = pd.to_datetime(pd.read_excel(raw / files[name], header=None).iloc[2, 1]).date()
     last3 = hasdata[years[-3:]].sum().to_dict()
     return [
         f"{name}: timeliness", "",
