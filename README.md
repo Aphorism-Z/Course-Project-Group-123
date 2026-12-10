@@ -94,25 +94,25 @@ All three relationships were positive. Electricity access and life expectancy ha
 
 ### Lessons learned
 
-**Assessing quality before cleaning shaped our later decisions.** The raw quality report showed that the three indicators cover different years. Specifically, electricity access starts in 1990, and life expectancy and electricity access end in 2024. We also found that the files mix countries with regional and income-group entities, and many year-to-year changes are large. Those findings determined which year we analyzed and which rows we excluded, and we found this to be successful. Going forward, we would repeat this work on any new dataset.
+- **Assessing quality before cleaning shaped our later decisions:** The raw quality report showed that the three indicators cover different years. Specifically, electricity access starts in 1990, and life expectancy and electricity access end in 2024. We also found that the files mix countries with regional and income-group entities, and many year-to-year changes are large. Those findings determined which year we analyzed and which rows we excluded, and we found this to be successful. Going forward, we would repeat this work on any new dataset.
 
-**A recorded check only helps if it actually runs.** We stored SHA-256 hashes for the raw files, but a review showed that the checksum list used different filenames than the files on disk, so a verification would have failed even though the hashes themselves were correct. If we tested each artifact with a new copy of the repository, we could stop this error early.
+- **A recorded check only helps if it actually runs:** We stored SHA-256 hashes for the raw files, but a review showed that the checksum list used different filenames than the files on disk, so a verification would have failed even though the hashes themselves were correct. If we tested each artifact with a new copy of the repository, we could stop this error early.
 
-**Naming conventions need to be established as soon as possible.** Scripts written separately used different labels for the same thing (for example `Year` and `year`, or `life_exp` and `LifeExpectancy`), which caused errors when code was combined. Better communication and planning out our project at the start would have likely avoided them.
+- **Naming conventions need to be established as soon as possible:** Scripts written separately used different labels for the same thing (for example `Year` and `year`, or `life_exp` and `LifeExpectancy`), which caused errors when code was combined. Better communication and planning out our project at the start would have likely avoided them.
 
-**Reproducibility depends on every input being stored.** Our country classification step relies on a live World Bank service, so its results can change and cannot be run offline, and so we learned that inputs like this should be saved in the repository with a checksum.
+- **Reproducibility depends on every input being stored:** Our country classification step relies on a live World Bank service, so its results can change and cannot be run offline, and so we learned that inputs like this should be saved in the repository with a checksum.
 
 ### Potential future work
 
-**Move beyond a single year for analysis.** Our analysis uses the year 2024 for 199 economies. Because all three indicators overlap from 1990 to 2024, we could expand this to show if the relationships hold in other years and how they change over time, for instance whether electricity access in one year predicts later life expectancy.
+- **Move beyond a single year for analysis:** Our analysis uses the year 2024 for 199 economies. Because all three indicators overlap from 1990 to 2024, we could expand this to show if the relationships hold in other years and how they change over time, for instance whether electricity access in one year predicts later life expectancy.
 
-**Test how sensitive the results are to missing data.** We kept only economies with all three indicators. If we repeated the analysis with other sample rules, such as different years, we could show whether our conclusions depend on who is left out.
+- **Test how sensitive the results are to missing data:** We kept only economies with all three indicators. If we repeated the analysis with other sample rules, such as different years, we could show whether our conclusions depend on who is left out.
 
-**Investigate any flagged values from the assessments.** The raw assessment flagged year-to-year changes above 50% (GDP had 194, electricity access had 58, and 16 in life expectancy), and we didn't remove any. Reviewing the largest of them using outside sources and resolving the Japan 2001 GDP discrepancy from our spot-checks, we could likely make the accuracy assessment a bit stronger.
+- **Investigate any flagged values from the assessments:** The raw assessment flagged year-to-year changes above 50% (GDP had 194, electricity access had 58, and 16 in life expectancy), and we didn't remove any. Reviewing the largest of them using outside sources and resolving the Japan 2001 GDP discrepancy from our spot-checks, we could likely make the accuracy assessment a bit stronger.
 
-**Add more indicators related to our question.** We could look for metrics such as health spending, education, or income inequality to help separate the effects of wealth, infrastructure, and health. This would also bring in a fourth source and make the integration more demanding.
+- **Add more indicators related to our question:** We could look for metrics such as health spending, education, or income inequality to help separate the effects of wealth, infrastructure, and health. This would also bring in a fourth source and make the integration more demanding.
 
-**Treat the results as if they did not affect one another.** Our correlations from our analysis show that these indicators move together and disproves that any one of the indicators causes another. If we had a stronger design, we could potentially control for outliers or external effects, such as regional differences or conflict.
+- **Treat the results as if they did not affect one another:** Our correlations from our analysis show that these indicators move together and disproves that any one of the indicators causes another. If we had a stronger design, we could potentially control for outliers or external effects, such as regional differences or conflict.
 
 ## Reproducing
 
