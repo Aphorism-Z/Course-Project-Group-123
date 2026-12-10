@@ -1,5 +1,10 @@
 # GDP, Electricity Access, and Life Expectancy
 
+## Contributors
+- Owen Rives
+- Alexander Zhao
+- Xingyi Wang
+
 ## Data Cleaning
 
 We used [clean_data.py](scripts/clean_data.py) to reshape three World Bank Excel files from wide to long format. In the original files, each year had its own column. After reshaping, each row represented one World Bank reporting entity in one year. This gave all three datasets the same structure for merging.
