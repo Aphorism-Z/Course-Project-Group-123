@@ -25,6 +25,32 @@ We use 3 indicators from the World Bank's World Development Indicators (WDI). Th
 
 **Metadata:** A Schema.org description of the integrated dataset is in [`metadata.jsonld`](metadata.jsonld). It records the sources, license, creators, coverage, and variables.
 
+## Data Quality
+
+We assessed the quality of three World Bank World Development Indicators before and after integration: GDP in current US dollars, access to electricity as a percentage of the population, and life expectancy at birth in years. Before integration, we examined the values, coverage, and identifiers in each workbook to determine whether the datasets could be joined. After integration, we checked whether the resulting table preserved the cleaned input values and their reporting gaps. [Raw quality report](results/quality_report_raw.md) · [Integrated quality report](results/quality_report_integrated.md)
+
+### Accuracy
+
+The raw assessment examined each indicator’s minimum and maximum and flagged year-to-year changes above 50% for review. It flagged 194 changes in GDP, 58 in electricity access, and 16 in life expectancy. We also compared selected observations with a second published source. Italy’s 1975 life expectancy was 72.6473 years in our data and 72.65 years in the comparison source. Japan’s 2001 GDP was approximately $4.4 trillion in our data and $4.534 trillion in the comparison source. These spot checks provide limited evidence about the accuracy of the source data, and the GDP discrepancy remains unresolved. [Raw quality report](results/quality_report_raw.md) · [Manual spot-check notes](docs/raw_data_quality_notes.md)
+
+After integration, we found zero negative GDP values, zero electricity access values outside 0–100%, and zero life expectancy values outside 0–120 years. We also compared each integrated indicator against its cleaned input using country code and year. The comparison found zero value differences, and missing values stayed missing. Together, these checks show that the join preserved the cleaned observations and that the reported values passed basic plausibility checks. [Integrated quality report](results/quality_report_integrated.md) · [Status report](StatusReport.md)
+
+### Completeness
+
+Each raw workbook had 266 reporting entities and 66 year columns. Across that full grid, 15.6% of GDP values, 53.7% of electricity access values, and 2.1% of life expectancy values were missing. The electricity access figure includes the years before the series begins in 1990, so it reflects both the shorter reporting period and gaps within that period. [Raw quality report](results/quality_report_raw.md)
+
+The outer join retained all 17,556 expected entity-year pairs and introduced no unexpected pairs. The missing percentages stayed the same after integration. Of the integrated rows, 7,817 (44.5%) contained all three indicators, and 127 contained none. A total of 260 entities had at least one year with all three values. For the 2024 analysis, we excluded aggregates and used the same 199 individual economies with complete observations for all three correlations. The findings therefore describe the economies included in that sample. [Integrated quality report](results/quality_report_integrated.md) · [Findings](#findings)
+
+### Timeliness
+
+The World Bank workbooks record a last-updated date of October 8, 2026, and we downloaded them on October 22, 2026. The latest observation year differs by indicator. GDP has observations from 1960 through 2025, life expectancy from 1960 through 2024, and electricity access from 1990 through 2024. After integration, the 2025 rows contained 234 GDP observations and no observations for the other two indicators. We chose 2024 for the analysis because it was the latest year in the downloaded files with observations for all three indicators. It had 247 complete rows before excluding aggregates. [Source documentation](docs/DATA_SOURCES.md) · [Status report](StatusReport.md)
+
+### Consistency
+
+The three workbooks contained the same 266 country codes, with no duplicates within any workbook and no conflicting names across workbooks. They also used the same year labels. Once we reshaped the year columns into rows, country code and year identified a single row in each input. The shared identifiers and the 1990–2024 overlap made it feasible to join the datasets and compare the three indicators for the same reporting entity and year. [Raw quality report](results/quality_report_raw.md) · [Manual spot-check notes](docs/raw_data_quality_notes.md)
+
+The integrated table had zero exact duplicates, zero duplicate country-year keys, zero missing codes or years, and zero codes associated with multiple names. All codes followed the three-uppercase-letter format, and the year column contained integers. Combined with the value comparisons and the complete set of expected keys, these results show that the integration preserved the source coverage and produced one row per reporting entity and year. [Integrated quality report](results/quality_report_integrated.md)
+
 ## Data Cleaning
 
 We used [clean_data.py](scripts/clean_data.py) to reshape three World Bank Excel files from wide to long format. In the original files, each year had its own column. After reshaping, each row represented one World Bank reporting entity in one year. This gave all three datasets the same structure for merging.
