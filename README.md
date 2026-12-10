@@ -123,6 +123,21 @@ These results describe a cross-section of economies in one year. The correlation
 
 - **Treat the results as if they did not affect one another:** Our correlations from our analysis show that these indicators move together and disproves that any one of the indicators causes another. If we had a stronger design, we could potentially control for outliers or external effects, such as regional differences or conflict.
 
+## Challenges
+
+To start, there was uneven coverage across our indicators as they did not cover the same years. Electricity access starts in 1990, life expectancy and electricity access end in 2024, and GDP reaches 2025 with only 234 reported values. Taken together, only 44.5% of integrated rows have all three indicators. We kept every missing value during cleaning and integration, since dropping rows early would have hidden the gaps, and we chose 2024 for the analysis because it is the latest year with all three measures.
+
+Along with this, there were no indicators showing the difference between entities that were countries and entities that were not countries. The datasets include regions, income groups, and the world total as well as individual countries, and there is no column that marks which is which. Comparing them directly would have mixed economies with groups of economies. We retained all records in the integrated table and used World Bank country classifications in the analysis to exclude aggregates, which left 199 individual economies in the 2024 sample.
+
+Telling errors from real events was another challenge. Our checks found 194 year-to-year changes above 50% in GDP, 58 in electricity access, and 16 in life expectancy. Some are real, such as the lowest life expectancy value (10.989 for South Sudan in 1988), as it was supported by an outside source and kept. Others are harder to judge, and our spot-check of Japan's 2001 GDP differed by about 3% from a second source without a clear explanation. We did not remove any flagged values and recorded the open questions in our notes instead.
+
+Along with this, the source files had a somewhat strange/awkward format. The workbooks have title rows above the header, one column per year, and year headers that pandas can read as numbers. Reshaping them to one row per entity and year and keeping the column names consistent between scripts written by different people was a bit of a struggle and took a few rounds of fixes.
+
+We also had some struggles keeping documentation and code accurate with one another. For one, the checksum list used file names with underscores while the files on disk used dots, and a quality report printed a placeholder for the release date because of an indexing mistake. We found these by carefully reading the repository, specifically the results, and consulting the rubric/instructions, and we were eventually able to correct them.
+
+Finally, despite our efforts, our team found some difficulty working together in GitHub. We worked together on scripts, reports, and documentation, so we had to coordinate things like file names, folder layout, and which scripts depended on another person’s outputs. Early into the project, some folders were created in the wrong place and we had to move them. We made the effort to pull often and commit in small pieces at a time which helped, and our timeline also slipped by about a week for cleaning and integration, which we recorded in the status report.
+
+
 ## Reproducing
 
 Clone or download this repository and open its root folder in a terminal. Then run `python run_all.py`. [run_all.py](run_all.py)
