@@ -1,4 +1,43 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
+  "name": "Integrated World Bank Indicators: GDP, Electricity Access, and Life Expectancy",
+  "description": "An integrated dataset built from 3 World Bank Development Indicators: GDP (current US$), Access to electricity (% of population), and life expectancy at birth, total (years). The format of the source datasets were reformatted into long format and combined by joining on Country Code and Year, producing one row per entity per year (1960-2025, 17,556 rows). Blank cells mean that the World Bank did not report a value for that indicator, not zero. A total of 7,817 rows have values for all 3 indicators. Source data was last updated by World Bank on 2026-10-08.",
+  "creator": [
+    {"@type":"Person", "name":"Owen Rives"},
+    {"@type":"Person", "name":"Alexander Zhao"},
+    {"@type":"Person", "name":"Xingyi Wang"}
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "GDP (current US$)",
+      "identifier": "NY.GDP.MKTP.CD",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": {"@type":"Organization", "name":"World Bank"}
+    },
+    {
+      "@type": "Dataset",
+      "name": "Access to electricity (% of population)",
+      "identifier": "EG.ELC.ACCS.ZS",
+      "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": {"@type":"Organization", "name":"World Bank"}
+    },
+    {
+      "@type": "Dataset",
+      "name": "Life expectancy at birth, total (years)",
+      "identifier": "SP.DYN.LE00.IN",
+      "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "publisher": {"@type":"Organization", "name":"World Bank"}
+    }
+  ],
+  "url": "https://github.com/Aphorism-Z/Course-Project-Group-123/tree/main",
+  "temporalCoverage": "1960/2025",
+  "distribution": [
+    {"@type":"DataDownload", "name":"world_bank_integrated.csv", "encodingFormat":"text/csv", "contentUrl":"https://raw.githubusercontent.com/Aphorism-Z/Course-Project-Group-123/main/data/cleaned/world_bank_integrated.csv"}
+  ]
 }
