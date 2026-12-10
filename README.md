@@ -73,9 +73,11 @@ We used [integrate_data.py](scripts/integrate_data.py) to join the tables on `Co
 
 ### Analysis sample
 
-We chose 2024 because it was the most recent year with data for all three indicators. The [analysis script](analyze_data.py) matches country codes to World Bank classifications and excludes aggregates such as world totals, regions, and income groups. After keeping only rows with all three indicators, we had 199 individual economies for the analysis. All three correlations use this same sample.
+We compared total GDP, electricity access, and life expectancy across 199 individual economies in 2024. We chose 2024 because it was the latest year in the archived World Bank workbooks with observations for all three indicators. The integrated dataset had 247 reporting entities with complete data that year, including regional and income-group aggregates. We used World Bank classifications to exclude aggregates and kept only individual economies with all three measurements. Using the same 199 economies for each comparison lets us compare the strength of the three associations without changing the sample. [Analysis script](analyze_data.py) · [Integrated data quality report](results/quality_report_integrated.md)
 
-### Preliminary results
+### Relationships among the indicators
+
+We calculated Spearman rank correlations, which measure whether economies that rank higher on one indicator also tend to rank higher on another. All three correlations were positive, and their magnitudes differed substantially.
 
 | Indicator pair | Spearman correlation |
 | --- | ---: |
@@ -83,12 +85,19 @@ We chose 2024 because it was the most recent year with data for all three indica
 | Total GDP and electricity access | 0.285 |
 | Electricity access and life expectancy | 0.783 |
 
-All three relationships were positive. Electricity access and life expectancy had the strongest association. The scatter plot shows that economies with higher total GDP tended to have longer life expectancy, with substantial variation among economies with similar GDP.
+**Electricity access and life expectancy** had the strongest association, at **0.783**. Economies where a larger share of the population had access to electricity generally ranked higher in life expectancy. Among the two indicators we compared with life expectancy, electricity access tracked its ranking more closely than total GDP did. [Electricity access and life expectancy plot](results/electricity_access_vs_life_expectancy.png)
 
-![Scatter plot of total GDP and life expectancy across 199 economies in 2024](results/gdp_vs_life_expectancy.png)
-![Total GDP and electricity access in 2024](results/gdp_vs_electricity_access.png)
+**Total GDP and life expectancy** had a positive association of **0.448**. The scatter plot shows that economies with higher total GDP tended to have longer life expectancy, with substantial variation among economies of similar economic size. Each point represents one economy, and the logarithmic GDP axis makes it possible to show economies of very different sizes on the same chart.
 
-![Electricity access and life expectancy in 2024](results/electricity_access_vs_life_expectancy.png)
+![Scatter plot of total GDP on a logarithmic scale and life expectancy across 199 economies in 2024](results/gdp_vs_life_expectancy.png)
+
+**Figure 1.** Total GDP in current US dollars and life expectancy at birth across 199 economies in 2024.
+
+**Total GDP and electricity access** had the weakest association, at **0.285**. Economies with larger total output tended to rank somewhat higher in electricity access, though the relationship was weaker than for either pair involving life expectancy. Total GDP describes the size of the whole economy, while electricity access describes the share of residents with access. A high ranking in economic size therefore gives limited information about where an economy ranks in electricity coverage. [GDP and electricity access plot](results/gdp_vs_electricity_access.png)
+
+### Interpretation and limitations
+
+These results describe a cross-section of economies in one year. The correlations cannot establish whether expanding electricity access increases life expectancy. Income per person, health services, and other infrastructure could help explain why the two indicators move together. Total GDP also reflects population size, which matters when comparing it with a percentage or a measure of longevity. Finally, the analysis covers economies with complete observations in 2024. Different reporting coverage in earlier years could change both the sample and the strength of the associations. [Data sources and indicator definitions](docs/DATA_SOURCES.md)
 
 ## Future Work
 
