@@ -153,3 +153,13 @@ Clone or download this repository and open its root folder in a terminal. Then r
 The runner verifies the three archived World Bank workbooks against the SHA-256 manifest and downloads a copy from the pinned archive if a workbook is missing or fails verification. It then assesses raw data quality, reshapes the workbooks, joins the indicators on country code and year, checks the integrated data, and runs the analysis. Each stage runs as a separate script, and the runner stops if a stage fails. [Data sources](docs/DATA_SOURCES.md)
 
 The integrated dataset should contain **17,556 rows**, including **7,817** with values for all three indicators. The reported 2024 analysis used **199 individual economies**. The analysis prints the Spearman correlations and saves three scatter plots in `results/`. It requires internet access to retrieve live World Bank country classifications, which can change over time and affect the sample. [Integrated dataset](data/cleaned/world_bank_integrated.csv) · [Findings](#findings) · [Results](results/)
+
+## References
+
+### Data sources
+
+- World Bank. (2026). *GDP (current US$)* (NY.GDP.MKTP.CD) [Data set]. World Development Indicators. Workbook downloaded October 22, 2026. [Indicator page](https://data.worldbank.org/indicator/NY.GDP.MKTP.CD)
+- World Bank. (2026). *Access to electricity (% of population)* (EG.ELC.ACCS.ZS) [Data set]. World Development Indicators. Workbook downloaded October 22, 2026. [Indicator page](https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS)
+- World Bank. (2026). *Life expectancy at birth, total (years)* (SP.DYN.LE00.IN) [Data set]. World Development Indicators. Workbook downloaded October 22, 2026. [Indicator page](https://data.worldbank.org/indicator/SP.DYN.LE00.IN)
+
+The exact workbook copies and their SHA-256 checksums are archived in the repository. [Raw files](data/raw/) · [Checksum manifest](data/raw/CHECKSUMS.sha256) · [Source documentation](docs/DATA_SOURCES.md)
