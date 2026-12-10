@@ -85,15 +85,23 @@ We calculated Spearman rank correlations, which measure whether economies that r
 | Total GDP and electricity access | 0.285 |
 | Electricity access and life expectancy | 0.783 |
 
-**Electricity access and life expectancy** had the strongest association, at **0.783**. Economies where a larger share of the population had access to electricity generally ranked higher in life expectancy. Among the two indicators we compared with life expectancy, electricity access tracked its ranking more closely than total GDP did. [Electricity access and life expectancy plot](results/electricity_access_vs_life_expectancy.png)
+**Electricity access and life expectancy** had the strongest association, at **0.783**. Economies where a larger share of the population had access to electricity generally ranked higher in life expectancy. Among the two indicators we compared with life expectancy, electricity access tracked its ranking more closely than total GDP did. 
+
+![Scatter plot of electricity access and life expectancy in 2024](results/electricity_access_vs_life_expectancy.png)
+
+**Figure 1.** Access to electricity as a share of the population and life expectancy at birth.
 
 **Total GDP and life expectancy** had a positive association of **0.448**. The scatter plot shows that economies with higher total GDP tended to have longer life expectancy, with substantial variation among economies of similar economic size. Each point represents one economy, and the logarithmic GDP axis makes it possible to show economies of very different sizes on the same chart.
 
 ![Scatter plot of total GDP on a logarithmic scale and life expectancy across 199 economies in 2024](results/gdp_vs_life_expectancy.png)
 
-**Figure 1.** Total GDP in current US dollars and life expectancy at birth across 199 economies in 2024.
+**Figure 2.** Total GDP in current US dollars and life expectancy at birth across 199 economies in 2024.
 
-**Total GDP and electricity access** had the weakest association, at **0.285**. Economies with larger total output tended to rank somewhat higher in electricity access, though the relationship was weaker than for either pair involving life expectancy. Total GDP describes the size of the whole economy, while electricity access describes the share of residents with access. A high ranking in economic size therefore gives limited information about where an economy ranks in electricity coverage. [GDP and electricity access plot](results/gdp_vs_electricity_access.png)
+**Total GDP and electricity access** had the weakest association, at **0.285**. Economies with larger total output tended to rank somewhat higher in electricity access, though the relationship was weaker than for either pair involving life expectancy. Total GDP describes the size of the whole economy, while electricity access describes the share of residents with access. A high ranking in economic size therefore gives limited information about where an economy ranks in electricity coverage. 
+
+![Scatter plot of total GDP on a logarithmic scale and electricity access across 199 economies in 2024](results/gdp_vs_electricity_access.png)
+
+**Figure 3.** Total GDP in current US dollars and access to electricity as a share of the population.
 
 ### Interpretation and limitations
 
