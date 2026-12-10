@@ -39,5 +39,47 @@
   "temporalCoverage": "1960/2025",
   "distribution": [
     {"@type":"DataDownload", "name":"world_bank_integrated.csv", "encodingFormat":"text/csv", "contentUrl":"https://raw.githubusercontent.com/Aphorism-Z/Course-Project-Group-123/main/data/cleaned/world_bank_integrated.csv"}
-  ]
+  ],
+  "variableMeasured": [
+  {
+    "@type": "PropertyValue",
+    "name": "Country Code",
+    "description": "World Bank code for the entity",
+    "unitText": "none"
+  },
+  {
+    "@type": "PropertyValue",
+    "name": "Country Name",
+    "description": "Name of the entity (country, territory, etc.)",
+    "unitText": "none"
+  },
+  {
+    "@type": "PropertyValue",
+    "name": "Year",
+    "description": "Year of the observation",
+    "unitText": "year",
+    "minValue": 1960,
+    "maxValue": 2025
+  },
+  {
+    "@type": "PropertyValue",
+    "name": "GDP",
+    "description": "Gross domestic product, current US dollars; blank if not reported",
+    "unitText": "current US dollars"
+  },
+  {
+    "@type": "PropertyValue",
+    "name": "ElectricityAccess",
+    "description": "Percent of the population with electricity access; blank if not reported",
+    "unitText": "percent of population",
+    "minValue": 0,
+    "maxValue": 100
+  },
+  {
+    "@type": "PropertyValue",
+    "name": "LifeExpectancy",
+    "description": "Life expectancy at birth, in years; blank if not reported",
+    "unitText": "years"
+  }
+]
 }
