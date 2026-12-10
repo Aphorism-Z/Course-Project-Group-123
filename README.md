@@ -116,16 +116,8 @@ All three relationships were positive. Electricity access and life expectancy ha
 
 ## Reproducing
 
-Clone or download this repository and open the project folder. 
+Clone or download this repository and open its root folder in a terminal. Then run `python run_all.py`. [run_all.py](run_all.py)
 
-Start with the three archived Excel workbooks in `data/raw/`. Verify that each workbook’s SHA-256 hash matches the value in the manifest. [Raw workbooks](data/raw/) · [SHA-256 manifest](data/raw/CHECKSUMS.sha256) · [Data sources](docs/DATA_SOURCES.md)
+The runner verifies the three archived World Bank workbooks against the SHA-256 manifest and downloads a copy from the pinned archive if a workbook is missing or fails verification. It then assesses raw data quality, reshapes the workbooks, joins the indicators on country code and year, checks the integrated data, and runs the analysis. Each stage runs as a separate script, and the runner stops if a stage fails. [Data sources](docs/DATA_SOURCES.md)
 
-From the project folder, run the scripts in this order:
-
-1. Profile the original workbooks and regenerate the raw quality report. [Raw assessment script](scripts/raw_data_quality_assessment.py)
-2. Reshape each workbook into a CSV with one row per reporting entity and year. [Cleaning script](scripts/clean_data.py)
-3. Join the three cleaned files on country code and year. [Integration script](scripts/integrate_data.py)
-4. Verify that the join preserved the expected keys and indicator values, and regenerate the integrated quality report. [Integrated assessment script](scripts/data_quality_assessment.py)
-5. Filter to individual economies with all three indicators in 2024, calculate the Spearman correlations, and regenerate the three scatter plots. [Analysis script](analyze_data.py)
-
-The integrated dataset should contain 17,556 rows, including 7,817 with all three indicators. The reported 2024 analysis used 199 economies. Compare the printed correlations with the Findings section and check that the three scatter plots appear in `results/`. [Integrated dataset](data/cleaned/world_bank_integrated.csv) · [Findings](#findings) · [Results](results/)
+The integrated dataset should contain **17,556 rows**, including **7,817** with values for all three indicators. The reported 2024 analysis used **199 individual economies**. The analysis prints the Spearman correlations and saves three scatter plots in `results/`. It requires internet access to retrieve live World Bank country classifications, which can change over time and affect the sample. [Integrated dataset](data/cleaned/world_bank_integrated.csv) · [Findings](#findings) · [Results](results/)
