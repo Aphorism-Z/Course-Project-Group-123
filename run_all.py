@@ -1,6 +1,9 @@
+import os
 from pathlib import Path
 import subprocess
 import sys
+
+import certifi
 
 
 ROOT = Path(__file__).resolve().parent
@@ -15,9 +18,15 @@ STAGES = (
 
 
 def main():
+    env = os.environ.copy()
+    env.setdefault("SSL_CERT_FILE", certifi.where())
     for stage in STAGES:
         print(f"Running {stage}", flush=True)
-        result = subprocess.run([sys.executable, str(ROOT / stage)], cwd=ROOT)
+        result = subprocess.run(
+            [sys.executable, str(ROOT / stage)],
+            cwd=ROOT,
+            env=env,
+        )
         if result.returncode:
             print(f"{stage} failed (exit status {result.returncode}).", file=sys.stderr)
             return result.returncode
