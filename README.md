@@ -67,7 +67,9 @@ The integrated table had zero exact duplicates, zero duplicate country-year keys
 
 We used [clean_data.py](scripts/clean_data.py) to reshape three World Bank Excel files from wide to long format. In the original files, each year had its own column. After reshaping, each row represented one World Bank reporting entity in one year. This gave all three datasets the same structure for merging.
 
-We used [integrate_data.py](scripts/integrate_data.py) to join the tables on `Country Code` and `Year`. We used country codes as identifiers and an outer join to retain all entity-year pairs. Missing indicator values stayed blank so that missing observations would not be treated as zero. The [integrated dataset](data/cleaned/world_bank_integrated.csv) contains 17,556 rows, of which 7,817 have values for all three indicators.
+We used [integrate_data.py](scripts/integrate_data.py) to join the tables on `Country Code` and `Year`. We used country codes as identifiers and an outer join to retain all entity-year pairs. This preserved records from years when some indicators had data and others were missing. For example, GDP and life expectancy have observations before 1990, when electricity access data are unavailable. Missing indicator values stayed blank so that missing observations would not be treated as zero. The [integrated dataset](data/cleaned/world_bank_integrated.csv) contains 17,556 rows, of which 7,817 have values for all three indicators.
+
+During integration, we checked that each combination of Country Code and Year appeared at most once in each cleaned table. This prevented duplicate keys from multiplying rows during the merge and inflating the number of observations.
 
 ## Findings
 
